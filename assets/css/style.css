@@ -1,0 +1,189 @@
+:root {
+    /* Palet warna diambil dari logo Dukcapil */
+    --navy: #0b3a5c;
+    --navy-dark: #072a43;
+    --sky: #00a9e0;
+    --green: #00a859;
+    --green-dark: #008a49;
+    --lime: #a5c83b;
+    --brand: var(--navy);
+    --brand-dark: var(--navy-dark);
+    --ink: #0f2a3d;
+    --muted: #5f7385;
+    --line: #dbe5ec;
+    --bg: #eef3f6;
+}
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+}
+.container-narrow { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+
+/* ---------- Top bar & hero ---------- */
+.topbar { background: #fff; border-bottom: 1px solid var(--line); }
+.topbar::before { content: ""; display: block; height: 4px; background: linear-gradient(90deg, #0b3a5c 0%, #00a9e0 40%, #00a859 70%, #a5c83b 100%); }
+.topbar .container-narrow { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--navy); text-decoration: none; }
+.brand-logo { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); object-fit: cover; }
+.brand-text { line-height: 1.15; color: var(--navy); }
+.brand-text small { display: block; font-weight: 500; font-size: .72rem; color: var(--muted); }
+.topbar small { color: var(--muted); }
+
+/* ---------- Banner biru dengan lingkaran ---------- */
+.hero {
+    position: relative; overflow: hidden; color: #fff; padding: 30px 0 78px;
+    background: linear-gradient(135deg, #072a43 0%, #0b3a5c 55%, #0d5478 100%);
+}
+/* Lingkaran konsentris bergaya logo */
+.hero::after {
+    content: ""; position: absolute; right: -70px; top: -60px; width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,.10) 0 18%, transparent 18% 100%),
+                radial-gradient(circle, transparent 0 34%, rgba(0,169,224,.35) 34% 44%, transparent 44% 100%),
+                radial-gradient(circle, transparent 0 50%, rgba(0,168,89,.35) 50% 60%, transparent 60% 100%),
+                radial-gradient(circle, transparent 0 66%, rgba(165,200,59,.40) 66% 76%, transparent 76% 100%);
+    pointer-events: none;
+}
+.hero .container-narrow { position: relative; z-index: 1; }
+.hero::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px;
+    background: linear-gradient(90deg, #00a9e0, #00a859, #a5c83b);
+}
+.hero h1 { font-size: 1.65rem; font-weight: 800; margin: 0 0 6px; }
+.hero p { margin: 0; opacity: .9; }
+
+/* Tahapan singkat di banner */
+.hero-steps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.hero-step {
+    display: inline-flex; align-items: center; gap: 8px; background: #fff; border-radius: 999px;
+    padding: 5px 14px 5px 6px; font-size: .82rem; font-weight: 600; color: var(--navy);
+    box-shadow: 0 4px 10px rgba(7, 42, 67, .18);
+}
+.hero-step b { width: 22px; height: 22px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-size: .72rem; }
+.hero-step:nth-child(2) b { background: var(--sky); }
+.hero-step:nth-child(3) b { background: var(--green); }
+
+.page-wrap { position: relative; z-index: 2; margin-top: -52px; padding-bottom: 48px; }
+
+/* ---------- Panel / kartu ---------- */
+.panel {
+    background: #fff; border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .06); padding: 22px; margin-bottom: 16px;
+}
+.sec-title { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; margin-bottom: 18px; }
+.sec-no {
+    width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff;
+    display: grid; place-items: center; font-size: .85rem; flex-shrink: 0;
+}
+.sec-title .count { margin-left: auto; font-size: .8rem; font-weight: 600; color: var(--navy); background: #e3f5fb; padding: 4px 10px; border-radius: 999px; }
+
+/* ---------- Form ---------- */
+.form-label { font-size: .85rem; font-weight: 600; color: #334155; margin-bottom: 6px; }
+.form-control, .form-select {
+    border-radius: 12px; padding: .72rem .9rem; border: 1px solid var(--line); background-color: #f8fafc;
+}
+.form-control:focus, .form-select:focus {
+    background-color: #fff; border-color: var(--sky); box-shadow: 0 0 0 4px rgba(0, 169, 224, .18);
+}
+
+/* Hilangkan panah naik/turun pada input angka */
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+
+/* ---------- Baris barang ---------- */
+.item-head, .item-row { display: grid; grid-template-columns: 1fr 96px 44px; gap: 8px; align-items: center; }
+.item-head { font-size: .75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; padding: 0 12px 6px; }
+.item-row { background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 10px; margin-bottom: 10px; }
+.item-row .form-select, .item-row .form-control { background-color: #fff; }
+.qty { text-align: center; font-weight: 700; }
+
+.btn-trash {
+    width: 44px; height: 44px; border: 0; border-radius: 12px; background: #fee2e2;
+    display: grid; place-items: center; cursor: pointer; transition: background .15s;
+}
+.btn-trash:hover { background: #fecaca; }
+
+.btn-add {
+    display: inline-flex; align-items: center; gap: 10px; border: 0; background: transparent;
+    color: var(--navy); font-weight: 700; padding: 6px 16px 6px 6px; border-radius: 999px; transition: background .15s;
+}
+.btn-add .plus {
+    width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+    background: linear-gradient(135deg, #00a859, #008a49); box-shadow: 0 4px 10px rgba(0, 168, 89, .35);
+    transition: transform .2s;
+}
+.btn-add:hover { background: #eaf8f0; }
+.btn-add:hover .plus { transform: rotate(90deg); }
+
+.btn-submit {
+    width: 100%; border: 0; border-radius: 14px; padding: 1rem; font-weight: 700; font-size: 1.05rem; color: #fff;
+    background: linear-gradient(135deg, #00a859, #008a49); box-shadow: 0 10px 24px rgba(0, 168, 89, .35);
+}
+.btn-submit:hover { color: #fff; filter: brightness(1.06); }
+.btn-submit:disabled { opacity: .7; }
+
+.btn-brand { background: var(--brand); border: 0; color: #fff; border-radius: 12px; padding: .65rem 1.2rem; font-weight: 600; }
+.btn-brand:hover { background: var(--brand-dark); color: #fff; }
+.btn-soft { background: #fff; border: 1px solid var(--line); color: #334155; border-radius: 12px; padding: .65rem 1.2rem; font-weight: 600; }
+.btn-soft:hover { background: #f8fafc; }
+
+.alert { border-radius: 14px; border: 0; }
+
+@media (max-width: 575px) {
+    .item-head { display: none; }
+    .item-row { grid-template-columns: 1fr 44px; }
+    .item-row .item-select { grid-column: 1 / -1; }
+    .hero h1 { font-size: 1.4rem; }
+}
+
+/* ---------- Struk ---------- */
+.receipt { background: #fff; border-radius: 18px; box-shadow: 0 8px 24px rgba(15, 23, 42, .08); overflow: hidden; border: 1px solid var(--line); }
+.receipt-head { background: linear-gradient(135deg, #072a43, #0b3a5c); color: #fff; text-align: center; padding: 22px 16px 24px; border-bottom: 5px solid; border-image: linear-gradient(90deg, #00a9e0, #00a859, #a5c83b) 1; }
+.receipt-logo { width: 62px; height: 62px; border-radius: 50%; border: 3px solid #fff; background: #fff; margin-bottom: 10px; object-fit: cover; }
+.receipt-head small { opacity: .85; }
+.kode { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 1.7rem; font-weight: 800; letter-spacing: .5px; }
+.receipt-body { padding: 22px; }
+
+.tear { border-top: 2px dashed var(--line); margin: 20px -22px; position: relative; }
+.tear::before, .tear::after { content: ""; position: absolute; top: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--bg); }
+.tear::before { left: -11px; }
+.tear::after { right: -11px; }
+
+.kv { display: flex; justify-content: space-between; gap: 14px; padding: 6px 0; font-size: .93rem; }
+.kv span:first-child { color: var(--muted); }
+.kv span:last-child { font-weight: 600; text-align: right; }
+
+.item-line { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: .93rem; }
+.item-line:last-child { border-bottom: 0; }
+.item-line .jml { font-weight: 700; white-space: nowrap; }
+
+.stepper { display: flex; margin: 4px 0; }
+.step { flex: 1; text-align: center; position: relative; font-size: .78rem; color: var(--muted); }
+.step::before { content: ""; position: absolute; top: 15px; left: -50%; width: 100%; height: 3px; background: var(--line); }
+.step:first-child::before { display: none; }
+.step .dot {
+    position: relative; z-index: 1; width: 32px; height: 32px; border-radius: 50%; margin: 0 auto 6px;
+    background: #e2e8f0; color: #64748b; display: grid; place-items: center; font-weight: 700;
+}
+.step .lbl { font-weight: 600; }
+.step .tgl { display: block; font-size: .72rem; min-height: 1em; }
+.step.done .dot { background: var(--green); color: #fff; }
+.step.done::before, .step.current::before { background: var(--green); }
+.step.current .dot { background: #f59e0b; color: #fff; box-shadow: 0 0 0 5px rgba(245, 158, 11, .2); }
+.step.rejected .dot { background: #dc2626; color: #fff; }
+.step.rejected::before { background: #dc2626; }
+.step.done .lbl, .step.current .lbl, .step.rejected .lbl { color: var(--ink); }
+
+.note { border-radius: 12px; padding: 12px 14px; font-size: .88rem; }
+.note-warning { background: #fffbeb; color: #92400e; }
+.note-success { background: #eaf8f0; color: #006b37; }
+.note-info { background: #e3f5fb; color: #0b3a5c; }
+.note-danger { background: #fef2f2; color: #991b1b; }
+
+@media print {
+    .page-wrap { margin-top: 0; }
+    .receipt { box-shadow: none; border: 1px solid #000; }
+    .receipt-head { background: #fff !important; color: #000; border-bottom: 1px solid #000; }
+    .step .dot { border: 1px solid #000; background: #fff !important; color: #000 !important; box-shadow: none !important; }
+}
