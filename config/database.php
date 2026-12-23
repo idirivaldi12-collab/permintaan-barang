@@ -1,6 +1,6 @@
 <?php
-define('DB_HOST', 'db.starshipcloud.my.id');
-define('DB_PORT', '32190');
-define('DB_NAME', 'db_cf674c89');
-define('DB_USER', 'usr_cf674c89');
-define('DB_PASS', 'k3CjOkR97K6uTPAizfaZ9Ldf');
+define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
+define('DB_PORT', getenv('DB_PORT') ?: '3306');
+define('DB_NAME', getenv('DB_DATABASE') ?: 'db_permintaan_barang');
+define('DB_USER', getenv('DB_USERNAME') ?: 'root');
+define('DB_PASS', getenv('DB_PASSWORD') ?: 'XtJpDcpGudHGyQZL2Hz1vjlQ');
