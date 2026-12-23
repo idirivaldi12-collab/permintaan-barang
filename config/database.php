@@ -1,9 +1,9 @@
 <?php
 /**
  * Pengaturan koneksi database.
- * Jika dijalankan di komputer lain, cukup ubah nilai di file ini.
  */
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-define('DB_PASS', '300803');   // sesuaikan dengan password MySQL Anda (kosongkan jika tidak ada)
-define('DB_NAME', 'db_permintaan_barang');
+define('DB_HOST', 'db.starshipcloud.my.id');
+define('DB_PORT', 32190);
+define('DB_USER', 'usr_cf674c89');
+define('DB_PASS', 'k3CjOkR97K6uTPAizfaZ9Ldf');
+define('DB_NAME', 'db_cf674c89');
